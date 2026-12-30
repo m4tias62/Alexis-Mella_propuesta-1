@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Alexis Mella</title>
+<meta name="claude:search" content="Portafolio web de una página de Alexis Mella, Diseñador Integral chileno especializado en packaging, preprensa flexográfica e identidad de marca. Muestra troqueles de envases, once logotipos, trayectoria, conocimientos y contacto. Avanza del negro al color, sumando una tinta por sección. También: currículum, CV, portfolio.">
+<meta name="description" content="Alexis Mella, Diseñador Integral: packaging, preprensa flexográfica e identidad de marca.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fuentes/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(fuentes/archivo-variable.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --negro:#111416;--papel:#F4F3EE;--blanco:#FFF;--cian:#00A3E0;--magenta:#E4007F;--amarillo:#FFD400;--lima:#B4CC04;
+  --magenta-texto:#C4006B;--cian-texto:#00658F;
+  --g:max(20px,5vw,calc((100vw - 1640px)/2));   /* margen lateral */
+  --barra:64px;                                 /* alto del menú fijo */
+  --banda:clamp(72px,15vh,136px);               /* alto de la franja de tinta */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--barra) + 24px)}
+body{margin:0;color-scheme:light;background:var(--negro);color:var(--negro);font:400 1.125rem/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Secciones: cada una llega con su franja de tinta sobre el margen inferior de la anterior */
+.sec{position:relative;padding:clamp(40px,6vw,88px) var(--g) calc(var(--banda) + clamp(72px,9vw,144px));background:var(--fondo)}
+#perfil,#trayectoria,#conocimientos{padding-top:8px}
+.sec::before{content:"";position:absolute;z-index:1;inset:auto 0 calc(100% - 1px);height:var(--banda);background:var(--tinta)}
+h2{font-stretch:125%;font-weight:800;line-height:.95;letter-spacing:-.035em;font-size:var(--h);margin-left:-.04em}
+
+/* Relleno de tinta: el rótulo se repite sobre la tinta, así el contraste se mantiene en cada punto del barrido */
+.tinta{position:relative}
+.tinta::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--t);color:var(--tx,var(--negro));clip-path:inset(0 100% 0 0);pointer-events:none}
+.tinta:focus-visible::after{clip-path:inset(0)}
+@media (hover:hover){.tinta:hover::after{clip-path:inset(0)}}
+.t-negro{--t:var(--blanco);--i:var(--negro)}.t-papel{--t:var(--papel);--i:var(--papel)}.t-cian{--t:var(--cian);--i:var(--cian)}
+.t-magenta{--t:var(--magenta);--i:var(--magenta);--tx:#fff}.t-amarillo{--t:var(--amarillo);--i:var(--amarillo)}.t-lima{--t:var(--lima);--i:var(--lima)}.t-todas{--t:var(--blanco);--i:none}
+
+@media (prefers-reduced-motion:no-preference){
+  .tinta::after{transition:clip-path .26s cubic-bezier(.3,.7,.2,1)}
+  .arte::after{transition:opacity .2s,inset .2s cubic-bezier(.2,.8,.2,1)}
+  @supports (animation-timeline:view()){
+    .sec::before{animation:imprime linear both;animation-timeline:view();animation-range:entry 20% cover 62%}
+    #perfil::before{animation-range:cover 16% cover 62%}
+    h2{animation:calza linear both;animation-timeline:view();animation-range:entry 30% cover 42%}
+  }
+}
+@keyframes imprime{
+  0%{clip-path:polygon(0 0,0 0,0 25%,0 25%,0 50%,0 50%,0 75%,0 75%,0 100%,0 100%)}
+  45%{clip-path:polygon(0 0,82% 0,82% 25%,54% 25%,54% 50%,30% 50%,30% 75%,10% 75%,10% 100%,0 100%)}
+  75%{clip-path:polygon(0 0,100% 0,100% 25%,92% 25%,92% 50%,76% 50%,76% 75%,58% 75%,58% 100%,0 100%)}
+  100%{clip-path:polygon(0 0,100% 0,100% 25%,100% 25%,100% 50%,100% 50%,100% 75%,100% 75%,100% 100%,0 100%)}
+}
+@keyframes calza{from{text-shadow:-.05em .008em 0 var(--cian),.046em .02em 0 var(--magenta),.01em -.04em 0 var(--amarillo)}to{text-shadow:0 0 0 var(--cian),0 0 0 var(--magenta),0 0 0 var(--amarillo)}}
+</style>
+</head>
+<body>
+
+<style>
+.salto{position:fixed;z-index:30;top:8px;left:8px;padding:14px 20px;background:var(--amarillo);color:var(--negro);font-weight:650;transform:translateY(-200%)}
+.salto:focus{transform:none;outline:3px solid var(--negro);outline-offset:-6px}
+.barra{position:fixed;z-index:20;inset:0 0 auto;height:var(--barra);background:var(--negro);color:#fff;font-size:1rem;line-height:1.2}
+.barra ul{display:grid;grid-template-columns:repeat(7,1fr);height:100%}
+.barra a{display:flex;align-items:center;justify-content:center;gap:10px;height:100%;min-height:44px;text-decoration:none;font-weight:550;outline-offset:-5px}
+.barra a::after{padding-left:28px}
+.barra a:focus-visible::after{outline:3px solid var(--tx,var(--negro));outline-offset:-8px}
+.barra a[aria-current]::after{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.hex{flex:none;position:relative;z-index:1;width:18px;height:20px;overflow:visible}
+.hex .i{fill:var(--i)}.hex.todas .i{fill:revert-layer}.hex .b{fill:none;stroke:#fff;stroke-width:1.5}
+.js .barra li:not(.impresa) .i{fill:none}
+.barra a:focus-visible .b{stroke:var(--tx,var(--negro))}
+@media (hover:hover){.barra a:hover .b{stroke:var(--tx,var(--negro))}}
+.barra a span{padding-block:8px 4px;border-bottom:4px solid transparent}
+.barra a[aria-current]::before{content:"";position:absolute;z-index:1;inset:auto 0 0;height:5px;background:var(--t)}
+.movil{display:none}
+@media (min-width:1101px){#menu{display:block;position:static;width:auto;height:100%;margin:0;padding:0;border:0;background:none;color:inherit;overflow:visible}}
+@media (max-width:1100px){
+  .movil{display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 var(--g)}
+  .aqui{display:flex;align-items:center;gap:10px;font-weight:550}
+  .aqui span{border-bottom:4px solid var(--t);padding-top:4px}
+  .abre{min-height:44px;min-width:88px;padding:0 18px;border:0;background:#fff;color:var(--negro);font:650 1rem/1 Archivo,Arial,sans-serif;cursor:pointer;--t:var(--amarillo)}
+  .abre:focus-visible{outline-color:#fff;outline-offset:3px}
+  #menu{position:fixed;inset:var(--barra) 0 auto;width:100%;max-width:none;margin:0;padding:8px var(--g) 20px;border:0;background:var(--negro);color:#fff;max-height:calc(100dvh - var(--barra));overflow:auto}
+  .barra ul{grid-template-columns:1fr;height:auto}
+  .barra a{justify-content:flex-start;height:56px;font-size:1.25rem;padding-inline:8px}
+  .barra a::after{justify-content:flex-start;padding-left:36px}
+  .barra a[aria-current]::before{display:none}
+  .barra a[aria-current] span{border-color:var(--t)}
+}
+</style>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<nav class="barra" aria-label="Secciones">
+<div class="movil"><p class="aqui t-negro"><svg class="hex" viewBox="0 0 20 22" aria-hidden="true"><path class="i" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/><path class="b" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/></svg><span>Inicio</span></p><button class="abre tinta" type="button" popovertarget="menu" data-t="Menú">Menú</button></div>
+<div id="menu" popover><ul>
+<li><a class="tinta t-negro" href="#inicio" data-t="Inicio"><svg class="hex" viewBox="0 0 20 22" aria-hidden="true"><path class="i" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/><path class="b" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/></svg><span>Inicio</span></a></li>
+<li><a class="tinta t-papel" href="#perfil" data-t="Perfil"><svg class="hex" viewBox="0 0 20 22" aria-hidden="true"><path class="i" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/><path class="b" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/></svg><span>Perfil</span></a></li>
+<li><a class="tinta t-cian" href="#packaging" data-t="Packaging"><svg class="hex" viewBox="0 0 20 22" aria-hidden="true"><path class="i" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/><path class="b" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/></svg><span>Packaging</span></a></li>
+<li><a class="tinta t-magenta" href="#marcas" data-t="Marcas"><svg class="hex" viewBox="0 0 20 22" aria-hidden="true"><path class="i" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/><path class="b" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/></svg><span>Marcas</span></a></li>
+<li><a class="tinta t-amarillo" href="#trayectoria" data-t="Trayectoria"><svg class="hex" viewBox="0 0 20 22" aria-hidden="true"><path class="i" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/><path class="b" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/></svg><span>Trayectoria</span></a></li>
+<li><a class="tinta t-lima" href="#conocimientos" data-t="Conocimientos"><svg class="hex" viewBox="0 0 20 22" aria-hidden="true"><path class="i" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/><path class="b" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/></svg><span>Conocimientos</span></a></li>
+<li><a class="tinta t-todas" href="#contacto" data-t="Contacto"><svg class="hex todas" viewBox="0 0 20 22" aria-hidden="true"><path class="i" fill="#00A3E0" d="M10 11V1L18.7 6v10Z"/><path class="i" fill="#E4007F" d="M10 11 18.7 16 10 21 1.3 16Z"/><path class="i" fill="#FFD400" d="M10 11 1.3 16V6L10 1Z"/><path class="b" d="M10 1 18.7 6v10L10 21 1.3 16V6Z"/></svg><span>Contacto</span></a></li>
+</ul></div>
+</nav>
+
+<main id="contenido" tabindex="-1" style="outline:0">
+<style>
+#inicio{position:relative;display:grid;align-items:center;min-height:max(640px,min(100svh,66.6vw));padding:calc(var(--barra) + 24px) var(--g) calc(var(--banda) + 32px) 5vw;background:#000;color:#fff;overflow:clip}
+#inicio picture,#inicio .foto{position:absolute;inset:var(--barra) 0 0;width:100%;height:calc(100% - var(--barra));object-fit:cover;object-position:0 40%}
+#inicio .texto{position:relative;z-index:1;width:min(36vw,560px)}
+h1{font-stretch:125%;font-weight:800;font-size:min(9.4vw,19svh,178px);line-height:.86;letter-spacing:-.045em;margin-left:-.05em}
+h1 span{position:relative;display:block;width:max-content;isolation:isolate}
+h1 span::before,h1 span::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+h1 span::before{color:var(--cian)}h1 span::after{color:var(--magenta)}
+.bajada{margin-top:1.6rem;font-size:clamp(1.375rem,2vw,1.875rem);font-weight:600;font-stretch:112%;line-height:1.2}
+.frase{margin-top:.8rem;max-width:22rem;width:min(100%,27vw);text-wrap:pretty}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8rem}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.4rem;border:0;background:#fff;color:var(--negro);font:650 1.0625rem/1.2 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.boton.linea{background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+@media (prefers-reduced-motion:no-preference){
+  h1 span{animation:amarillo .9s both}
+  h1 span::before{animation:cian .9s cubic-bezier(.3,.75,.2,1) both}
+  h1 span::after{animation:magenta .9s cubic-bezier(.3,.75,.2,1) both}
+}
+@keyframes amarillo{0%,82%{color:var(--amarillo)}100%{color:#fff}}
+@keyframes cian{0%{opacity:1;transform:translate(-.2em,-.05em)}82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes magenta{0%{opacity:1;transform:translate(.17em,.08em)}82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@media (max-width:1000px){
+  #inicio{display:block;min-height:0;padding:calc(var(--barra) + 40px) 0 0}
+  #inicio .texto{width:auto;padding:0 var(--g)}
+  h1{font-size:min(22.5vw,150px)}
+  .frase{width:auto;max-width:34rem}
+  #inicio .foto{position:static;height:auto;aspect-ratio:1/1.2;max-height:none;margin-top:44px;object-position:58% 30%}
+}
+</style>
+<section id="inicio" aria-labelledby="t-inicio">
+  <div class="texto">
+    <h1 id="t-inicio"><span data-t="Alexis">Alexis </span><span data-t="Mella">Mella</span></h1>
+    <p class="bajada">Diseñador Integral</p>
+    <p class="frase">Diseño empaques y marcas, y acompaño cada pieza hasta el visto bueno a pie de máquina.</p>
+    <p class="botones"><a class="boton tinta t-cian" href="#packaging" data-t="Ver trabajos">Ver trabajos</a><a class="boton linea tinta t-amarillo" href="#contacto" data-t="Contactar">Contactar</a></p>
+  </div>
+  <img class="foto" src="img/alexis-perfil.jpg" width="1280" height="853" alt="Alexis Mella de perfil, en blanco y negro, mirando hacia una ventana iluminada">
+</section>
+
+<style>
+#perfil{--fondo:var(--papel);--tinta:var(--papel);--h:min(14vw,232px)}
+#perfil .cuerpo{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:clamp(32px,5vw,72px)}
+#perfil .cuerpo>p{grid-column:1/9;font-size:clamp(1.5rem,2.9vw,2.75rem);line-height:1.18;font-weight:600;letter-spacing:-.015em;text-wrap:pretty}
+#perfil .resto{grid-column:7/13;margin-top:clamp(28px,4vw,64px);max-width:58ch;font-size:1.25rem}
+#perfil .resto p+p{margin-top:1em}
+@media (max-width:1000px){#perfil{--h:24vw}#perfil .cuerpo{display:block}#perfil .resto{font-size:1.125rem}}
+</style>
+<section id="perfil" class="sec" aria-labelledby="t-perfil">
+  <h2 id="t-perfil">Perfil</h2>
+  <div class="cuerpo">
+    <p>Diseñador proactivo, responsable y creativo, con facilidad para el trabajo colaborativo e individual.</p>
+    <div class="resto"><p>Combino base teórica y dominio de software especializado con amplios conocimientos técnicos en sistemas de impresión flexográfica.</p><p>Me destaco por comunicar ideas y defender proyectos, y trabajo con ética, honestidad y transparencia.</p></div>
+  </div>
+</section>
+
+<style>
+#packaging{--fondo:#fff;--tinta:var(--cian);--h:min(13.4vw,224px)}
+.ayuda{margin-top:1.25rem;max-width:58ch}
+/* Cada .pieza ocupa un espacio de la grilla; la imagen nunca supera su tamaño real.
+   Al reemplazar un archivo por la versión oficial, más grande, llena sola el ancho del espacio. */
+.piezas{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:clamp(72px,8vw,128px);margin-top:clamp(48px,6vw,88px);align-items:start}
+.pieza{width:fit-content;max-width:100%}
+.arte{position:relative;display:block;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in}
+.arte:focus-visible{outline-offset:6px}
+.arte::after{content:"";--c:22px;position:absolute;inset:-46px;opacity:0;pointer-events:none;
+  --x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23111416' stroke-width='1.5'%3E%3Cpath d='M11 0v22M0 11h22'/%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3C/svg%3E");
+  background:var(--x) 0 0,var(--x) 100% 0,var(--x) 0 100%,var(--x) 100% 100%;background-size:var(--c) var(--c);background-repeat:no-repeat}
+.arte:hover::after,.arte:focus-visible::after{opacity:1;inset:-36px}
+.pieza figcaption{margin-top:20px}
+.pieza h3{font-size:1.5rem;font-weight:700;font-stretch:112%;line-height:1.15;letter-spacing:-.01em}
+.tipo{margin-top:4px;color:var(--cian-texto)}
+.pend{margin-top:4px;font-size:1rem}
+#p-trencito{grid-column:1/6}
+#p-3c2o{grid-column:7/13;margin-top:clamp(64px,11vw,176px)}
+#p-fib-export{grid-column:2/7;margin-top:clamp(-120px,-6vw,-40px)}
+#p-la-loma-tradicion{grid-column:7/13;justify-self:end}
+#p-la-loma-profesional{grid-column:1/7}
+#p-marzan-quebracho{grid-column:7/13;margin-top:clamp(48px,8vw,128px)}
+.grafica{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:clamp(88px,10vw,160px);padding-top:clamp(40px,5vw,72px);border-top:2px dashed var(--negro)}
+.adan{grid-column:1/13;width:100%;display:grid;grid-template-columns:subgrid;align-items:end}
+.adan .arte{grid-column:9/13;grid-row:1;justify-self:start}
+.adan figcaption{grid-column:1/9;align-self:stretch;margin:0;display:flex;flex-direction:column-reverse;justify-content:space-between}
+.adan h3{text-wrap:balance;font-size:clamp(2.5rem,7.4vw,7.75rem);font-weight:800;font-stretch:125%;line-height:.96;letter-spacing:-.035em}
+.adan .tipo{margin:0 0 16px;font-size:1.5rem;font-weight:600}
+@media (max-width:1000px){
+  #packaging{--h:14.6vw}
+  .piezas{display:flex;flex-direction:column;row-gap:64px}
+  .piezas .pieza{margin-top:0!important}
+  .piezas .pieza:nth-child(even){align-self:flex-end}
+  .grafica,.adan{display:block}.adan figcaption{margin-bottom:28px}
+  .adan{display:flex;flex-direction:column-reverse;align-items:flex-start}
+  .arte::after{--c:14px;inset:-19px}.arte:hover::after,.arte:focus-visible::after{inset:-17px}
+}
+dialog{width:min(1200px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;background:#fff;color:var(--negro)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:var(--negro)}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 20px;border-bottom:2px solid var(--negro)}
+.cab h2{animation:none;margin:0;font-size:1.125rem;line-height:1.25;letter-spacing:0;font-stretch:100%;font-weight:650}
+.cab .boton{flex:none;background:var(--negro);color:#fff;min-height:48px}
+.lamina{overflow:auto;display:grid;padding:clamp(20px,4vw,48px);outline-offset:-5px}
+.lamina img{max-width:none;margin:auto}
+</style>
+<section id="packaging" class="sec" aria-labelledby="t-packaging">
+  <h2 id="t-packaging">Packaging</h2>
+  <p class="ayuda">Selecciona una pieza para verla en su tamaño real.</p>
+  <div class="piezas">
+<figure class="pieza " id="p-trencito">
+  <button type="button" class="arte" data-pieza="Trencito, Nestlé: Exhibidor de Pascua"><img src="img/trencito.png" width="442" height="455" alt="Troquel completo del exhibidor de Pascua Trencito de Nestlé: fondo rojo, huevos decorados en los costados y ventana central blanca"></button>
+  <figcaption><h3>Trencito, Nestlé</h3><p class="tipo">Exhibidor de Pascua</p></figcaption>
+</figure>
+<figure class="pieza " id="p-3c2o">
+  <button type="button" class="arte" data-pieza="3C2O: Caja de cerezas"><img src="img/3c2o.png" width="544" height="442" alt="Troquel completo de una caja de cerezas: madera, motivos geométricos dorados y cerezas rojas sobre fondo ocre"></button>
+  <figcaption><h3>3C2O</h3><p class="tipo">Caja de cerezas</p><p class="pend">[PENDIENTE: confirmar nombre]</p></figcaption>
+</figure>
+<figure class="pieza " id="p-fib-export">
+  <button type="button" class="arte" data-pieza="FiB Export: Caja Premium Cherries"><img src="img/fib-export.png" width="481" height="436" alt="Troquel completo de la caja Premium Cherries de FiB Export: ondas rojas y doradas con el dibujo de una montaña y cerezas"></button>
+  <figcaption><h3>FiB Export</h3><p class="tipo">Caja Premium Cherries</p></figcaption>
+</figure>
+<figure class="pieza " id="p-la-loma-tradicion">
+  <button type="button" class="arte" data-pieza="Carbón La Loma: Envase Tradición en Carbón"><img src="img/la-loma-tradicion.png" width="560" height="406" alt="Desarrollo plano del envase Tradición en Carbón de Carbón La Loma: fondo blanco, tres llamas y franja roja y negra"></button>
+  <figcaption><h3>Carbón La Loma</h3><p class="tipo">Envase Tradición en Carbón</p></figcaption>
+</figure>
+<figure class="pieza " id="p-la-loma-profesional">
+  <button type="button" class="arte" data-pieza="Carbón La Loma: Envase Carbón Profesional"><img src="img/la-loma-profesional.png" width="560" height="420" alt="Desarrollo plano del envase Carbón Profesional de Carbón La Loma: rojo y negro con fotografía de brasas encendidas"></button>
+  <figcaption><h3>Carbón La Loma</h3><p class="tipo">Envase Carbón Profesional</p></figcaption>
+</figure>
+<figure class="pieza " id="p-marzan-quebracho">
+  <button type="button" class="arte" data-pieza="Carbón Marzán: Envase Carbón Quebracho"><img src="img/marzan-quebracho.png" width="580" height="436" alt="Desarrollo plano del envase Carbón Quebracho de Carbón Marzán: fondo negro, M formada con fotografía de carbón y detalles naranjos"></button>
+  <figcaption><h3>Carbón Marzán</h3><p class="tipo">Envase Carbón Quebracho</p></figcaption>
+</figure>
+  </div>
+  <div class="grafica">
+<figure class="pieza adan" id="p-creacion-de-adan">
+  <button type="button" class="arte" data-pieza="La creación de Adán: Gráfica"><img src="img/creacion-de-adan.png" width="170" height="533" alt="Gráfica vertical en amarillo, naranjo y negro con hojas, trama geométrica y texto, titulada La creación de Adán"></button>
+  <figcaption><h3>La creación de Adán</h3><p class="tipo">Gráfica</p></figcaption>
+</figure>
+  </div>
+</section>
+
+<style>
+#marcas{--fondo:#fff;--tinta:var(--magenta);--h:min(14vw,232px)}
+#marcas ul{display:grid;grid-template-columns:repeat(24,1fr);column-gap:24px;row-gap:clamp(56px,7vw,112px);margin-top:clamp(48px,6vw,96px)}
+#marcas li{display:flex;flex-direction:column;align-items:center;text-align:center;grid-column:span 6}
+.caja{display:grid;place-items:center;flex:1;width:100%}
+.caja img{width:min(var(--w),100%)}          /* --w: tamaño óptico, independiente de la resolución del archivo */
+.nombre{margin-top:24px;font-weight:600;color:var(--magenta-texto)}
+#l-machine-haze,#l-procasa-carvajal{grid-column:span 4!important}
+#l-biofarmapp,#l-dragon-ingenieria{grid-column:span 8!important}
+#l-santo-mar,#l-babys-trin{grid-column:span 7!important}#l-agricola-pontiberry{grid-column:span 10!important}
+@media (max-width:1000px){
+  #marcas{--h:19vw}
+  #marcas ul{grid-template-columns:1fr 1fr;grid-auto-flow:dense;row-gap:52px;column-gap:20px}
+  #marcas li,#l-machine-haze,#l-procasa-carvajal,#l-santo-mar,#l-babys-trin{grid-column:auto!important}
+  #marcas #l-biofarmapp,#marcas #l-dragon-ingenieria,#marcas #l-agricola-pontiberry{grid-column:1/-1!important}
+  .caja img{width:min(var(--w)*.84,100%)}
+}
+</style>
+<section id="marcas" class="sec" aria-labelledby="t-marcas">
+  <h2 id="t-marcas">Marcas</h2>
+  <ul>
+<li id="l-machine-haze"><span class="caja"><img src="img/logo-machine-haze.png" width="202" height="326" style="--w:132px" alt="Logotipo de Machine Haze"></span><span class="nombre">Machine Haze</span></li>
+<li id="l-biofarmapp"><span class="caja"><img src="img/logo-biofarmapp.png" width="503" height="106" style="--w:330px" alt="Logotipo de Biofarmapp"></span><span class="nombre">Biofarmapp</span></li>
+<li id="l-dragon-ingenieria"><span class="caja"><img src="img/logo-dragon-ingenieria.png" width="451" height="96" style="--w:320px" alt="Logotipo de Drágon Ingeniería"></span><span class="nombre">Drágon Ingeniería</span></li>
+<li id="l-procasa-carvajal"><span class="caja"><img src="img/logo-procasa-carvajal.png" width="186" height="200" style="--w:146px" alt="Logotipo de ProCasa Carvajal"></span><span class="nombre">ProCasa Carvajal</span></li>
+<li id="l-masas-artesanas"><span class="caja"><img src="img/logo-masas-artesanas.png" width="267" height="267" style="--w:186px" alt="Logotipo de Masas Artesanas"></span><span class="nombre">Masas Artesanas</span></li>
+<li id="l-love-mani"><span class="caja"><img src="img/logo-love-mani.png" width="268" height="269" style="--w:186px" alt="Logotipo de Love Maní"></span><span class="nombre">Love Maní</span></li>
+<li id="l-cumbre-los-boldos"><span class="caja"><img src="img/logo-cumbre-los-boldos.png" width="317" height="242" style="--w:216px" alt="Logotipo de Cumbre Los Boldos"></span><span class="nombre">Cumbre Los Boldos</span></li>
+<li id="l-fran-ramirez"><span class="caja"><img src="img/logo-fran-ramirez.png" width="343" height="167" style="--w:264px" alt="Logotipo de Fran Ramírez"></span><span class="nombre">Fran Ramírez</span></li>
+<li id="l-santo-mar"><span class="caja"><img src="img/logo-santo-mar.png" width="342" height="342" style="--w:180px" alt="Logotipo de Santo Mar"></span><span class="nombre">Santo Mar</span></li>
+<li id="l-agricola-pontiberry"><span class="caja"><img src="img/logo-agricola-pontiberry.png" width="446" height="156" style="--w:310px" alt="Logotipo de Agrícola PontiBerry"></span><span class="nombre">Agrícola PontiBerry</span></li>
+<li id="l-babys-trin"><span class="caja"><img src="img/logo-babys-trin.png" width="419" height="214" style="--w:262px" alt="Logotipo de Baby’s Trin"></span><span class="nombre">Baby’s Trin</span></li>
+  </ul>
+</section>
+
+<style>
+#trayectoria{--fondo:var(--amarillo);--tinta:var(--amarillo);--h:min(11.2vw,188px)}
+#trayectoria ol{list-style:none;margin:clamp(40px,6vw,96px) 0 0;padding:0}
+#trayectoria li{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-block:clamp(32px,4vw,64px);border-top:2px dashed var(--negro);align-items:start}
+.fecha{grid-column:1/8;font-size:1.25rem;font-weight:600;line-height:1.2}
+.fecha b{display:block;font-size:var(--a);font-weight:800;font-stretch:125%;line-height:.8;letter-spacing:-.045em;margin:.1em 0 .14em -.04em}
+#trayectoria li>div{grid-column:8/13}
+#trayectoria h3{font-size:clamp(1.5rem,2.2vw,2rem);font-weight:750;font-stretch:112%;line-height:1.1;letter-spacing:-.01em}
+.cargo{margin:.35em 0 1em;font-weight:600}
+#trayectoria li div p:not(.cargo){max-width:56ch}
+#trayectoria li div p+p+p{margin-top:.8em}
+@media (max-width:1000px){#trayectoria li{display:block}.fecha{margin-bottom:20px}#trayectoria{--h:12.8vw}}
+</style>
+<section id="trayectoria" class="sec" aria-labelledby="t-trayectoria">
+  <h2 id="t-trayectoria">Trayectoria</h2>
+  <ol>
+    <li><p class="fecha" style="--a:clamp(5rem,14.5vw,15rem)">Septiembre <b>2016</b> a hoy</p>
+      <div><h3>Biopackaging CMPC</h3><p class="cargo">Supervisor</p>
+      <p>Analiza, adapta y desarrolla artes para impresión flexográfica según las limitaciones cromáticas del sistema. Crea propuestas visuales y gestiona reuniones con clientes nuevos y emergentes.</p>
+      <p>Valida pruebas y estires de color y otorga el V°B° en muestras y a pie de máquina. Conoce prensas flexográficas de 4 y 7 colores, incluida maquinaria Göpfert.</p></div></li>
+    <li><p class="fecha" style="--a:clamp(3.75rem,9vw,9.5rem)">Desde marzo <b>2008</b></p>
+      <div><h3>Forsac / CMPC</h3><p class="cargo">Supervisor</p>
+      <p>Analizó, adaptó y desarrolló artes para impresión flexográfica. Creó propuestas visuales para clientes nuevos y emergentes, revisó pruebas de color y otorgó el V°B° a pie de máquina antes de la tirada.</p></div></li>
+    <li><p class="fecha" style="--a:clamp(2.75rem,5.5vw,6rem)">Desde noviembre <b>2007</b></p>
+      <div><h3>Agencia Leyton Media</h3><p class="cargo">Diseñador junior</p>
+      <p>Desarrolló identidad corporativa, logotipos y piezas publicitarias impresas y digitales.</p></div></li>
+  </ol>
+</section>
+
+<style>
+#conocimientos{--fondo:var(--lima);--tinta:var(--lima);--h:min(9.1vw,154px)}
+.listas{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:clamp(56px,7vw,112px);margin-top:clamp(40px,6vw,96px)}
+.listas h3{font-size:1.25rem;font-weight:700;margin-bottom:.9rem}
+.listas .grande li{font-size:clamp(1.625rem,3.3vw,3.25rem);font-weight:700;font-stretch:112%;line-height:1.16;letter-spacing:-.02em}
+.listas .normal li+li{margin-top:.7rem}
+.listas .normal b{display:block;font-weight:650;line-height:1.35}
+.g1{grid-column:1/6}.g2{grid-column:6/13}.g3{grid-column:1/6}.g4{grid-column:6/10}.g5{grid-column:10/13}
+@media (max-width:1000px){.listas{grid-template-columns:1fr;row-gap:48px}.listas>div{grid-column:auto}#conocimientos{--h:9.9vw}}
+</style>
+<section id="conocimientos" class="sec" aria-labelledby="t-conocimientos">
+  <h2 id="t-conocimientos">Conocimientos</h2>
+  <div class="listas">
+    <div class="g1 grande"><h3>Programas</h3><ul><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Microsoft Office</li><li>Mac y Windows</li></ul></div>
+    <div class="g2 grande"><h3>Especialidades</h3><ul><li>Branding</li><li>Preprensa flexográfica</li><li>Packaging</li><li>Ilustración</li><li>Fotografía digital</li></ul></div>
+    <div class="g3 normal"><h3>Formación</h3><ul><li><b>Diseño Integral</b> Instituto Profesional de Chile, 2004-2007</li><li><b>Ventas y Publicidad</b> Liceo Comercial Molina Lavín, 1999-2002</li></ul></div>
+    <div class="g4 normal"><h3>Cursos</h3><ul><li><b>Tendencias gráficas y branding</b> U. Católica</li><li><b>Código de barras</b> GS1 Chile</li><li><b>Esko</b> GrafiSoft</li><li><b>Illustrator CC y Photoshop CC</b> Pixelate</li><li><b>Desarrollo web y HTML</b> Digicap</li><li><b>Inglés</b> Tronwell</li></ul></div>
+    <div class="g5 normal"><h3>Intereses</h3><ul><li>Pintura</li><li>Fotografía</li><li>Ilustración</li><li>Fútbol</li><li>Running</li><li>Ciclismo urbano</li></ul></div>
+  </div>
+</section>
+
+<style>
+#contacto{--fondo:var(--negro);--h:min(6.1vw,108px);--tinta:linear-gradient(var(--cian) 25%,var(--magenta) 25% 50%,var(--amarillo) 50% 75%,var(--papel) 75%);color:#fff;padding-bottom:0;padding-right:0;display:grid;grid-template-columns:minmax(0,1fr) min(42vw,690px);column-gap:4vw;padding-top:0}
+#contacto .izq{padding-block:clamp(48px,6vw,96px) 48px;display:flex;flex-direction:column}
+#contacto .izq h2{line-height:1;text-wrap:balance}
+#contacto dl{margin-top:clamp(36px,4vw,64px);display:grid;row-gap:24px}
+#contacto dt{font-size:1.0625rem}
+#contacto dd{margin-top:4px;font-size:1.25rem;font-weight:600}
+.correo{display:inline-flex;align-items:center;min-height:52px;margin-left:-8px;padding:0 8px;font-size:clamp(1.25rem,2.5vw,2.5rem);font-weight:700;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+.correo::after{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+.copia{margin-top:14px}
+.aviso{min-height:1.6em;margin-top:8px;font-size:1.0625rem;font-weight:400}
+#contacto .retrato{align-self:end;width:100%}
+.vuelta{margin-top:auto;padding-top:48px}
+@media (max-width:1000px){#contacto{display:block;--h:10.9vw}#contacto .izq{padding-right:var(--g)}.correo{font-size:min(6.3vw,2.5rem)}#contacto .retrato{margin-left:calc(-1*var(--g));width:calc(100% + var(--g));max-width:825px}}
+</style>
+<section id="contacto" class="sec" aria-labelledby="t-contacto">
+  <div class="izq">
+    <h2 id="t-contacto">Conversemos sobre tu proyecto</h2>
+    <dl>
+      <div><dt>Correo</dt><dd><a class="correo tinta t-amarillo" href="mailto:alerodrigomellav@gmail.com" data-t="alerodrigomellav@gmail.com">alerodrigomellav@gmail.com</a><br><button type="button" class="boton copia tinta t-cian" data-t="Copiar correo" id="copiar">Copiar correo</button><p class="aviso" role="status" id="aviso"></p></dd></div>
+      <div><dt>Teléfono</dt><dd>[PENDIENTE: autorización de Alexis]</dd></div>
+      <div><dt>LinkedIn</dt><dd>[PENDIENTE: URL del perfil]</dd></div>
+    </dl>
+    <p class="vuelta"><a class="boton linea tinta t-lima" style="background:var(--negro)" href="#inicio" data-t="Volver al inicio">Volver al inicio</a></p>
+  </div>
+  <img class="retrato" src="img/alexis-camara.jpg" width="825" height="1280" loading="lazy" alt="Alexis Mella a color, mirando al frente con una cámara réflex sobre un ojo">
+</section>
+</main>
+
+<dialog id="visor" aria-labelledby="t-visor">
+  <div class="cab"><h2 id="t-visor"></h2><button type="button" class="boton tinta t-cian" data-t="Cerrar" id="cerrar">Cerrar</button></div>
+  <div class="lamina" tabindex="0" role="region" aria-label="Pieza en tamaño real"><img alt=""></div>
+</dialog>
+
+<script>
+{
+  const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+  document.documentElement.classList.add('js');
+
+  // Menú: marca la sección actual y deja impresas las tintas ya recorridas
+  const enlaces=$$('#menu a'), secciones=enlaces.map(a=>$(a.getAttribute('href'))), aqui=$('.aqui');
+  let actual=-1, pedido=0;
+  const marca=()=>{
+    pedido=0;
+    const linea=innerHeight*.45;
+    let n=0; secciones.forEach((s,i)=>{if(s.getBoundingClientRect().top<=linea)n=i});
+    if(n===actual)return; actual=n;
+    enlaces.forEach((a,i)=>{a.parentNode.classList.toggle('impresa',i<=n);i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+    const a=enlaces[n];
+    aqui.className='aqui '+a.className.split(' ').find(c=>c.startsWith('t-'));
+    aqui.replaceChildren($('svg',a).cloneNode(true),Object.assign(document.createElement('span'),{textContent:a.dataset.t}));
+  };
+  const pide=()=>{pedido||=requestAnimationFrame(marca)};
+  addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);marca();
+  enlaces.forEach(a=>a.addEventListener('click',()=>{try{$('#menu').hidePopover()}catch{}}));
+
+  // Visor de piezas en tamaño real
+  const visor=$('#visor'), lamina=$('.lamina img');
+  $$('.arte').forEach(b=>b.addEventListener('click',()=>{
+    const img=$('img',b);
+    $('#t-visor').textContent=b.dataset.pieza; lamina.src=img.src; lamina.alt=img.alt;
+    visor.showModal();
+  }));
+  $('#cerrar').addEventListener('click',()=>visor.close());
+  visor.addEventListener('click',e=>{if(e.target===visor)visor.close()});
+
+  // Copiar correo
+  $('#copiar').addEventListener('click',async()=>{
+    let ok=true; try{await navigator.clipboard.writeText('alerodrigomellav@gmail.com')}catch{ok=false}
+    $('#aviso').textContent=ok?'Correo copiado.':'No se pudo copiar. Selecciona la dirección y cópiala manualmente.';
+  });
+}
+</script>
+</body>
+</html>
